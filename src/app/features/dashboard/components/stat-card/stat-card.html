@@ -1,0 +1,24 @@
+<article
+  class="glass-card cursor-pointer rounded-xl p-4 transition-all hover:border-blue-500/50 sm:p-5"
+>
+  <div class="mb-3 flex items-center justify-between">
+    <div
+      class="flex h-10 w-10 items-center justify-center rounded-lg"
+      [class]="toneBg(card().tone)"
+    >
+      <app-icon [name]="card().icon" class="h-5 w-5" [class]="toneFg(card().tone)" strokeWidth="2" />
+    </div>
+    <span
+      class="rounded-full px-2 py-1 text-xs font-medium"
+      [class]="
+        card().trend === 'up'
+          ? 'bg-emerald-400/10 text-emerald-400'
+          : 'bg-red-400/10 text-red-400'
+      "
+    >
+      {{ card().change }}
+    </span>
+  </div>
+  <p class="text-xl font-bold text-kimi-text sm:text-2xl">{{ card().value }}</p>
+  <p class="mt-1 text-sm text-kimi-muted">{{ card().label }}</p>
+</article>

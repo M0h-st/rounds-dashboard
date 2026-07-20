@@ -1,0 +1,101 @@
+<div class="space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-lg font-semibold text-kimi-text sm:text-xl">Users</h2>
+      <p class="mt-0.5 text-xs text-kimi-muted sm:text-sm">
+        Lazy-loaded feature — this chunk downloads only when you open /users
+      </p>
+    </div>
+    <button
+      type="button"
+      class="icon-btn w-auto gap-2 px-3 text-xs text-kimi-muted"
+      (click)="store.reload()"
+      [disabled]="store.isLoading()"
+    >
+      Reload
+    </button>
+  </div>
+
+  @if (store.isLoading()) {
+    <p class="text-sm text-kimi-muted" role="status">Loading users…</p>
+  } @else if (store.error()) {
+    <div class="glass-card rounded-xl p-6 text-sm text-red-400" role="alert">
+      Failed to load users.
+      <button type="button" class="ml-2 text-blue-400 underline" (click)="store.reload()">
+        Retry
+      </button>
+    </div>
+  } @else {
+    <!-- Mobile: cards -->
+    <ul class="space-y-3 md:hidden" role="list">
+      @for (user of store.users(); track user.id) {
+        <li class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-xs font-bold"
+            >
+              {{ initials(user.name) }}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-medium text-kimi-text">{{ user.name }}</p>
+              <p class="truncate text-xs text-kimi-muted">{{ user.email }}</p>
+            </div>
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-medium" [class]="statusClass(user.status)">
+              {{ user.status }}
+            </span>
+          </div>
+          <dl class="mt-3 grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <dt class="text-kimi-muted">Role</dt>
+              <dd class="text-kimi-text">{{ user.role }}</dd>
+            </div>
+            <div>
+              <dt class="text-kimi-muted">Joined</dt>
+              <dd class="text-kimi-text">{{ user.joinedAt }}</dd>
+            </div>
+          </dl>
+        </li>
+      }
+    </ul>
+
+    <!-- Desktop: table -->
+    <div class="glass-card hidden overflow-hidden rounded-xl md:block">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-kimi-border text-xs text-kimi-muted">
+          <tr>
+            <th class="px-5 py-3 font-medium">User</th>
+            <th class="px-5 py-3 font-medium">Role</th>
+            <th class="px-5 py-3 font-medium">Status</th>
+            <th class="px-5 py-3 font-medium">Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of store.users(); track user.id) {
+            <tr class="border-b border-kimi-border last:border-0 hover:bg-kimi-hover">
+              <td class="px-5 py-3">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-[10px] font-bold"
+                  >
+                    {{ initials(user.name) }}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-medium text-kimi-text">{{ user.name }}</p>
+                    <p class="truncate text-xs text-kimi-muted">{{ user.email }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-3 text-kimi-text">{{ user.role }}</td>
+              <td class="px-5 py-3">
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-medium" [class]="statusClass(user.status)">
+                  {{ user.status }}
+                </span>
+              </td>
+              <td class="px-5 py-3 text-kimi-muted">{{ user.joinedAt }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,33 @@
+<section class="glass-card rounded-xl p-4 sm:p-6">
+  <div class="mb-5 flex items-center justify-between">
+    <h2 class="text-base font-semibold text-kimi-text">Recent Activity</h2>
+    <button type="button" class="text-xs font-medium text-blue-400 hover:text-blue-300">
+      View All
+    </button>
+  </div>
+
+  <ul class="space-y-1 sm:space-y-3" role="list">
+    @for (item of items(); track item.id) {
+      <li
+        class="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors hover:bg-kimi-hover sm:gap-4 sm:p-3"
+      >
+        <div
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+          [class]="toneBg(item.tone)"
+        >
+          <app-icon
+            [name]="item.icon"
+            class="h-5 w-5"
+            [class]="toneFg(item.tone)"
+            strokeWidth="2"
+          />
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-medium text-kimi-text">{{ item.title }}</p>
+          <p class="truncate text-xs text-kimi-muted">{{ item.subtitle }}</p>
+        </div>
+        <time class="shrink-0 text-xs text-kimi-muted">{{ item.timeAgo }}</time>
+      </li>
+    }
+  </ul>
+</section>

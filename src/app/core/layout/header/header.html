@@ -1,0 +1,39 @@
+<header
+  class="flex h-14 shrink-0 items-center justify-between border-b border-kimi-border px-4 sm:h-16 sm:px-6 lg:px-8"
+>
+  <div class="flex min-w-0 items-center gap-3">
+    <button
+      type="button"
+      class="icon-btn lg:hidden"
+      (click)="store.toggleSidebar()"
+      [attr.aria-expanded]="store.sidebarOpen()"
+      aria-controls="mobile-sidebar"
+      aria-label="Open navigation"
+    >
+      <app-icon name="menu" class="h-4 w-4 text-kimi-muted" strokeWidth="2" />
+    </button>
+
+    <div class="min-w-0">
+      <h1 class="truncate text-lg font-semibold text-kimi-text sm:text-xl">{{ title() }}</h1>
+      <p class="mt-0.5 hidden text-xs text-kimi-muted sm:block">
+        Welcome back, {{ store.firstName() || '…' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2 sm:gap-4">
+    <button type="button" class="icon-btn" aria-label="Search">
+      <app-icon name="search" class="h-4 w-4 text-kimi-muted" strokeWidth="2" />
+    </button>
+    <button type="button" class="icon-btn relative" aria-label="Notifications">
+      <app-icon name="bell" class="h-4 w-4 text-kimi-muted" strokeWidth="2" />
+      <span
+        class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500"
+        aria-hidden="true"
+      ></span>
+    </button>
+    <button type="button" class="icon-btn hidden sm:flex" aria-label="Settings">
+      <app-icon name="settings" class="h-4 w-4 text-kimi-muted" strokeWidth="2" />
+    </button>
+  </div>
+</header>

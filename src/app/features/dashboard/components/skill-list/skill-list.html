@@ -1,0 +1,27 @@
+<section class="glass-card flex h-full flex-col rounded-xl p-4 sm:p-6">
+  <h2 class="mb-4 shrink-0 text-base font-semibold text-kimi-text">Top Skills</h2>
+  <ul class="flex flex-1 flex-col justify-between gap-4" role="list">
+    @for (skill of skills(); track skill.name) {
+      <li>
+        <div class="mb-1.5 flex justify-between text-sm">
+          <span class="text-kimi-text">{{ skill.name }}</span>
+          <span class="text-kimi-muted">{{ skill.percent }}%</span>
+        </div>
+        <div
+          class="h-2 overflow-hidden rounded-full bg-kimi-hover"
+          role="progressbar"
+          [attr.aria-valuenow]="skill.percent"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-label]="skill.name"
+        >
+          <div
+            class="h-full rounded-full bg-gradient-to-r"
+            [class]="skill.gradient"
+            [style.width.%]="skill.percent"
+          ></div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

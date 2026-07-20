@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@company.com",
+      "role": "Admin",
+      "status": "active",
+      "joinedAt": "2025-11-12"
+    },
+    {
+      "id": "u2",
+      "name": "Marcus Webb",
+      "email": "marcus.webb@company.com",
+      "role": "Editor",
+      "status": "active",
+      "joinedAt": "2026-01-04"
+    },
+    {
+      "id": "u3",
+      "name": "Aisha Rahman",
+      "email": "aisha.r@company.com",
+      "role": "Viewer",
+      "status": "invited",
+      "joinedAt": "2026-03-18"
+    },
+    {
+      "id": "u4",
+      "name": "Leo Nakamura",
+      "email": "leo.n@company.com",
+      "role": "Editor",
+      "status": "disabled",
+      "joinedAt": "2025-08-02"
+    }
+  ]
+}

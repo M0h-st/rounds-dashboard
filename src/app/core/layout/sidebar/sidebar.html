@@ -1,0 +1,66 @@
+<aside
+  class="flex h-full w-64 flex-col border-r border-kimi-border bg-kimi-sidebar"
+  aria-label="Primary"
+>
+  <div class="flex items-center gap-3 p-5">
+    <div
+      class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-kimi-border bg-gradient-to-br from-gray-800 to-black"
+    >
+      <span class="text-lg font-bold text-white">r</span>
+      <span
+        class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-kimi-sidebar bg-blue-500"
+        aria-hidden="true"
+      ></span>
+    </div>
+    <span class="text-lg font-semibold tracking-tight">rounds</span>
+
+    <button
+      type="button"
+      class="icon-btn ml-auto lg:hidden"
+      (click)="store.closeSidebar()"
+      aria-label="Close navigation"
+    >
+      <app-icon name="close" class="h-4 w-4 text-kimi-muted" />
+    </button>
+  </div>
+
+  <nav class="flex-1 space-y-0.5 overflow-y-auto px-3" aria-label="Main">
+    @for (item of store.navItems(); track item.id) {
+      <button
+        type="button"
+        class="sidebar-item w-full text-left"
+        [class.active]="store.activeNav() === item.id"
+        [attr.aria-current]="store.activeNav() === item.id ? 'page' : null"
+        (click)="select(item.id)"
+      >
+        <app-icon [name]="item.icon" class="h-5 w-5" [class.text-kimi-muted]="store.activeNav() === item.id" />
+        <span>{{ item.label }}</span>
+        @if (item.badge) {
+          <span
+            class="ml-auto rounded-md bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-blue-400"
+          >
+            {{ item.badge }}
+          </span>
+        }
+      </button>
+    }
+  </nav>
+
+  <div class="border-t border-kimi-border p-4">
+    <div
+      class="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-kimi-hover"
+    >
+      <div
+        class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-xs font-bold"
+        aria-hidden="true"
+      >
+        {{ store.user().initials }}
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-medium text-kimi-text">{{ store.user().name }}</p>
+        <p class="truncate text-xs text-kimi-muted">{{ store.user().email }}</p>
+      </div>
+      <app-icon name="logout" class="h-4 w-4 text-kimi-muted" strokeWidth="2" />
+    </div>
+  </div>
+</aside>

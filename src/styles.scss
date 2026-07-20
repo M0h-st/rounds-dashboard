@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Challenge 3 answer — design tokens as CSS variables.
+ *
+ * WHY: one source of truth for color. Tailwind reads the vars; runtime theme
+ * swaps only need to change :root (or [data-theme]). Hardcoded hex in dozens
+ * of classes cannot be themed without a full rebuild.
+ *
+ * Tailwind maps `kimi-*` → `var(--color-*)` so utilities stay stable.
+ */
+@layer base {
+  :root {
+    --color-bg: #0d0d0d;
+    --color-sidebar: #111111;
+    --color-card: #1a1a1a;
+    --color-border: #2a2a2a;
+    --color-text: #e5e5e5;
+    --color-muted: #888888;
+    --color-accent: #3b82f6;
+    --color-hover: #1f1f1f;
+    --color-input: #141414;
+
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    @apply antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a3a;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: color-mix(in srgb, var(--color-card) 80%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-border);
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-kimi-muted transition-colors;
+
+    &:hover,
+    &.active {
+      @apply bg-kimi-hover text-kimi-text;
+    }
+  }
+
+  .icon-btn {
+    @apply flex h-9 w-9 items-center justify-center rounded-lg border border-kimi-border bg-kimi-card transition-colors hover:border-kimi-muted;
+  }
+}
