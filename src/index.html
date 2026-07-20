@@ -3,18 +3,75 @@
   <head>
     <meta charset="utf-8" />
     <title>rounds — Dashboard</title>
+    <meta
+      name="description"
+      content="rounds dashboard — monitor users, activity, skills, and recent agent work in one place."
+    />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d0d0d" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Prefetch dashboard data in parallel with JS parse (cuts LCP wait after bootstrap). -->
+    <link rel="preload" href="/api/dashboard.json" as="fetch" crossorigin="anonymous" />
+    <!--
+      Critical paint CSS — no Google Fonts (was render-blocking ~830ms in Lighthouse).
+      System stack paints instantly; swap to self-hosted woff2 later if brand requires Inter.
+    -->
+    <style>
+      :root {
+        --color-bg: #0d0d0d;
+        --color-text: #e5e5e5;
+        --color-muted: #888888;
+        --color-border: #2a2a2a;
+        --color-sidebar: #111111;
+        --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+          Arial, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+      }
+      #boot-shell {
+        display: flex;
+        height: 100dvh;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        font: 600 1.125rem/1.2 var(--font-sans);
+        letter-spacing: -0.025em;
+      }
+      #boot-shell .mark {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--color-border);
+        background: linear-gradient(to bottom right, #1f2937, #000);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      #boot-shell .muted {
+        color: var(--color-muted);
+        font-weight: 400;
+        font-size: 0.75rem;
+      }
+    </style>
   </head>
   <body>
-    <app-root></app-root>
+    <!-- Visible until Angular bootstraps → improves FCP vs blank app-root -->
+    <app-root>
+      <div id="boot-shell" role="status" aria-live="polite">
+        <span class="mark" aria-hidden="true">r</span>
+        <span>
+          rounds
+          <span class="muted" style="display: block; margin-top: 0.25rem">Loading dashboard…</span>
+        </span>
+      </div>
+    </app-root>
   </body>
 </html>

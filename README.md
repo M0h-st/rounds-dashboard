@@ -6,10 +6,39 @@ Mobile-first, zoneless, signal-driven rewrite of `cp_dashboard.html`.
 
 ```bash
 cd dashboard
-npm start
+npm start                 # DEV only — never Lighthouse this
+npm run start:prod        # production-optimized Vite serve
+npm run lighthouse:local  # build + static serve on :4173
 ```
 
 Open http://localhost:4200 — try `/users` too.
+
+---
+
+## Lighthouse (Performance 0.56 → fix)
+
+Your report audited **`ng serve` (dev)**. That is invalid for Performance.
+
+| What Lighthouse saw | Reality |
+|---------------------|---------|
+| FCP **10.6s** / LCP **14.2s** | Dev = unminified Angular + Vite HMR + `debug_node.mjs` |
+| Unused JS **957 KiB** | Tree-shaken away in `ng build` (~70 KB transfer) |
+| Render-blocking fonts | Google Fonts CSS (~830ms) — **removed** |
+
+### Re-audit correctly
+
+```bash
+npm run lighthouse:local
+# Chrome → http://localhost:4173 → Lighthouse → Mobile
+```
+
+### Code fixes applied
+
+1. Removed Google Fonts (system stack + critical CSS in `index.html`)
+2. Boot shell inside `<app-root>` for instant FCP
+3. `rel=preload` + `provideHttpClient(withFetch())` for `/api/dashboard.json`
+4. Skeleton placeholders (stable layout → CLS stays ~0)
+5. Dropped view transitions on first paint
 
 ---
 

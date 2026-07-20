@@ -4,8 +4,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:prod": "ng serve --configuration=production",
     "build": "ng build",
     "build:ci": "npm run typecheck:native && NG_BUILD_MAX_WORKERS=4 ng build",
+    "serve:dist": "npx --yes serve dist/dashboard/browser -l 4173 --single",
+    "lighthouse:local": "npm run build && npm run serve:dist",
     "watch": "ng build --watch --configuration development",
     "typecheck": "node ./node_modules/typescript/lib/tsc.js -p tsconfig.app.json --noEmit",
     "typecheck:native": "node ./node_modules/typescript-native/lib/tsc.js -p tsconfig.app.json --noEmit",

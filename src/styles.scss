@@ -25,7 +25,8 @@
 
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+      Arial, sans-serif;
   }
 
   html {
@@ -76,5 +77,17 @@
 
   .icon-btn {
     @apply flex h-9 w-9 items-center justify-center rounded-lg border border-kimi-border bg-kimi-card transition-colors hover:border-kimi-muted;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
   }
 }
